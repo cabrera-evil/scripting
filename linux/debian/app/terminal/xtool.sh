@@ -56,8 +56,18 @@ trap 'rm -f "$TMP_FILE"' EXIT
 log "Installing usbmuxd and libimobiledevice-utils..."
 sudo apt-get install -y usbmuxd libimobiledevice-utils || die "Failed to install prerequisites."
 
-command -v swift >/dev/null 2>&1 ||
-	warn "Swift toolchain not found. Install it from https://www.swift.org/install/linux/"
+if ! command -v swift >/dev/null 2>&1; then
+	log "Installing Swift via swiftly..."
+	SWIFTLY_DIR="$(mktemp -d)"
+	trap 'rm -f "$TMP_FILE"; rm -rf "$SWIFTLY_DIR"' EXIT
+	curl -fsSL "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz" |
+		tar -xz -C "$SWIFTLY_DIR" || die "Failed to download swiftly."
+	"$SWIFTLY_DIR/swiftly" init --assume-yes --quiet-shell-followup || die "Failed to initialize swiftly."
+	# shellcheck disable=SC1091
+	. "${SWIFTLY_HOME_DIR:-$HOME/.local/share/swiftly}/env.sh"
+	swiftly install latest --use --assume-yes || die "Failed to install Swift."
+	warn "Restart your shell (or source ~/.local/share/swiftly/env.sh) to get swift in PATH."
+fi
 
 # ================================
 # DOWNLOAD
