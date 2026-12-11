@@ -37,42 +37,34 @@ die() {
 }
 
 # ================================
-# PACKAGES TO INSTALL
+# PACKAGES TO INSTALL (cli)
 # ================================
 packages=(
-	bat             # cat alternative with syntax highlighting
-	curl            # data transfer tool
-	git             # version control
-	git-flow        # branching model support
-	htop            # interactive process viewer
-	lsd             # modern ls with icons
-	ncdu            # disk usage analyzer
-	ranger          # terminal file manager
-	rsync           # fast file synchronization
-	tmux            # terminal multiplexer
-	trash-cli       # safe file deletion
-	unzip           # unzip .zip files
-	unrar           # unrar .rar files
-	wget            # network downloader
-	xclip           # clipboard integration
-	zip             # zip compression
-	zsh             # powerful shell
-	build-essential # gcc, g++, make
-	libssl-dev      # SSL dev headers (required for many Node/Python packages)
-	resolvconf      # DNS resolution management
-	wireguard       # VPN protocol
-	net-tools       # ifconfig/netstat (legacy, still useful)
-	bluez           # Bluetooth stack
-	filezilla       # FTP/SFTP client
-	fzf             # fuzzy finder for terminal
-	ripgrep         # fast grep alternative
-	jq              # JSON processor
-	tree            # recursive directory listing
-	gnupg           # for GPG key management
-	openssh-client  # SSH utilities
 	ca-certificates # SSL certs bundle
-	whois           # whois query tool
-	vim             # text editor
+	git             # version control
+	gnupg           # GPG key management
+	libssl-dev      # SSL dev headers
+	openssh-client  # SSH utilities
+	wget            # network downloader
+	cmatrix   # matrix-style animation
+	fd-find   # fast find alternative
+	git-flow  # branching model support
+	htop      # process viewer
+	jq        # JSON processor
+	ncdu      # disk usage analyzer
+	net-tools # ifconfig/netstat
+	ripgrep   # fast grep alternative
+	scrub     # secure file eraser
+	screen    # terminal multiplexer
+	shellcheck # shell script linter
+	sqlite3   # sqlite cli
+	tree      # directory listing
+	tty-clock # terminal clock
+	unrar     # unrar .rar files
+	vim       # text editor
+	whois     # whois query tool
+	yq        # YAML processor
+	zsh       # powerful shell
 )
 
 # ================================
