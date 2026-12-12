@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -36,7 +36,7 @@ die() {
 	exit 1
 }
 
-# ===============================
+# ================================
 # DETECT ARCHITECTURE
 # ================================
 ARCH=$(uname -m)
@@ -46,7 +46,7 @@ aarch64) ARCH="linux-aarch64" ;;
 *) die "Unsupported architecture: $ARCH" ;;
 esac
 
-# ===============================
+# ================================
 # DETECT LATEST VERSION
 # ================================
 log "Fetching latest CMake version..."
@@ -54,7 +54,7 @@ VERSION=$(curl -s https://api.github.com/repos/Kitware/CMake/releases/latest |
 	grep tag_name | sed -E 's/.*"v([^"]+)".*/\1/')
 [ -z "$VERSION" ] && die "Unable to determine latest CMake version."
 
-# ===============================
+# ================================
 # CONFIG
 # ================================
 TMP_DIR="$(mktemp -d)"
@@ -64,22 +64,22 @@ BIN_PATH="${INSTALL_DIR}/bin/cmake"
 SYMLINK="/usr/local/bin/cmake"
 URL="https://github.com/Kitware/CMake/releases/download/v${VERSION}/cmake-${VERSION}-${ARCH}.sh"
 
-# ===============================
-# SKIP IF ALREADY INSTALLED
+# ================================
+# SKIP IF INSTALLED
 # ================================
 if [[ -x "$BIN_PATH" ]]; then
 	success "CMake ${VERSION} is already installed at ${BIN_PATH}"
 	exit 0
 fi
 
-# ===============================
+# ================================
 # DOWNLOAD
 # ================================
 log "Downloading CMake v${VERSION} for ${ARCH}..."
 wget -O "$TMP_FILE" "$URL"
 chmod +x "$TMP_FILE"
 
-# ===============================
+# ================================
 # INSTALL
 # ================================
 log "Installing to ${INSTALL_DIR}..."
@@ -87,13 +87,13 @@ sudo mkdir -p "$INSTALL_DIR"
 sudo chown "$USER:$USER" "$INSTALL_DIR"
 sudo "$TMP_FILE" --prefix="$INSTALL_DIR" --skip-license
 
-# ===============================
+# ================================
 # SYMLINK
 # ================================
 log "Linking cmake to ${SYMLINK}..."
 sudo ln -sf "$BIN_PATH" "$SYMLINK"
 
-# ===============================
+# ================================
 # DONE
 # ================================
 success "CMake v${VERSION} installed successfully."

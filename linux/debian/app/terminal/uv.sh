@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -36,14 +36,13 @@ die() {
 	exit 1
 }
 
-
-# ===============================
+# ================================
 # INSTALL UV
 # ================================
 log "Installing uv..."
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# ===============================
+# ================================
 # DONE
 # ================================
 success "uv installed successfully!"

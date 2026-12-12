@@ -4,7 +4,6 @@ set -euo pipefail
 # ================================
 # COLORS
 # ================================
-# shellcheck disable=SC2034
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	RED=$'\033[0;31m'
 	GREEN=$'\033[0;32m'
@@ -16,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -27,30 +26,18 @@ DEBUG=false
 # ================================
 # LOGGING FUNCTIONS
 # ================================
-log() {
-	if [[ "$QUIET" != true ]]; then
-		printf "${BLUE}▶${NC} %s\n" "$*"
-	fi
-}
+log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
 error() { printf "${RED}✗${NC} %s\n" "$*" >&2; }
-success() {
-	if [[ "$QUIET" != true ]]; then
-		printf "${GREEN}✓${NC} %s\n" "$*"
-	fi
-}
-debug() {
-	if [[ "$DEBUG" == true ]]; then
-		printf "${MAGENTA}⚈${NC} DEBUG: %s\n" "$*" >&2
-	fi
-}
+success() { [[ "$QUIET" != true ]] && printf "${GREEN}✓${NC} %s\n" "$*" || true; }
+debug() { [[ "$DEBUG" == true ]] && printf "${MAGENTA}⚈${NC} DEBUG: %s\n" "$*" >&2 || true; }
 die() {
 	error "$*"
 	exit 1
 }
 
 # ================================
-# SCRIPT CONFIGURATION
+# CONFIG
 # ================================
 KEYRING_PATH="/usr/share/keyrings/mullvad-keyring.asc"
 REPO_PATH="/etc/apt/sources.list.d/mullvad.list"

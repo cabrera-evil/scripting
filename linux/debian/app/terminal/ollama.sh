@@ -5,14 +5,16 @@ set -euo pipefail
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
-  RED=$'\033[0;31m'
-  GREEN=$'\033[0;32m'
-  YELLOW=$'\033[0;33m'
-  BLUE=$'\033[0;34m'
-  MAGENTA=$'\033[0;35m'
-  NC=$'\033[0m'
+	RED=$'\033[0;31m'
+	GREEN=$'\033[0;32m'
+	YELLOW=$'\033[0;33m'
+	BLUE=$'\033[0;34m'
+	MAGENTA=$'\033[0;35m'
+	BOLD=$'\033[1m'
+	DIM=$'\033[2m'
+	NC=$'\033[0m'
 else
-  RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' NC=''
+	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
 fi # No Color
 
 # ================================
@@ -24,34 +26,22 @@ DEBUG=false
 # ================================
 # LOGGING FUNCTIONS
 # ================================
-log() {
-  if [[ "$QUIET" != true ]]; then
-    printf "${BLUE}▶${NC} %s\n" "$*"
-  fi
-}
+log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
 error() { printf "${RED}✗${NC} %s\n" "$*" >&2; }
-success() {
-  if [[ "$QUIET" != true ]]; then
-    printf "${GREEN}✓${NC} %s\n" "$*"
-  fi
-}
-debug() {
-  if [[ "$DEBUG" == true ]]; then
-    printf "${MAGENTA}⚈${NC} DEBUG: %s\n" "$*" >&2
-  fi
-}
+success() { [[ "$QUIET" != true ]] && printf "${GREEN}✓${NC} %s\n" "$*" || true; }
+debug() { [[ "$DEBUG" == true ]] && printf "${MAGENTA}⚈${NC} DEBUG: %s\n" "$*" >&2 || true; }
 die() {
-  error "$*"
-  exit 1
+	error "$*"
+	exit 1
 }
 
 # ================================
 # INSTALL OLLAMA
 # ================================
 if command -v ollama >/dev/null 2>&1; then
-  success "Ollama is already installed at $(command -v ollama)."
-  exit 0
+	success "Ollama is already installed at $(command -v ollama)."
+	exit 0
 fi
 
 INSTALLER_SCRIPT="$(mktemp)"
@@ -67,13 +57,13 @@ success "Ollama installation complete!"
 sudo systemctl daemon-reload
 
 if ! systemctl cat ollama.service >/dev/null 2>&1; then
-  warn "ollama.service was not found. Creating a systemd service for the existing Ollama binary."
+	warn "ollama.service was not found. Creating a systemd service for the existing Ollama binary."
 
-  if ! id -u ollama >/dev/null 2>&1; then
-    sudo useradd -r -s /bin/false -U -m -d /usr/share/ollama ollama
-  fi
+	if ! id -u ollama >/dev/null 2>&1; then
+		sudo useradd -r -s /bin/false -U -m -d /usr/share/ollama ollama
+	fi
 
-  sudo tee /etc/systemd/system/ollama.service >/dev/null <<EOF
+	sudo tee /etc/systemd/system/ollama.service >/dev/null <<EOF
 [Unit]
 Description=Ollama Service
 After=network-online.target
@@ -89,7 +79,7 @@ RestartSec=3
 WantedBy=multi-user.target
 EOF
 
-  success "Systemd service written to /etc/systemd/system/ollama.service"
+	success "Systemd service written to /etc/systemd/system/ollama.service"
 fi
 
 # ================================

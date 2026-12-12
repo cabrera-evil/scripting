@@ -15,16 +15,13 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
 # ================================
-SILENT=${SILENT:-false}
-GRUB_CONFIG="/etc/default/grub"
-GRUB_BACKUP="${GRUB_CONFIG}.backup"
-NM_CONF_DIR="/etc/NetworkManager/conf.d"
-NM_DISPATCHER_DIR="/etc/NetworkManager/dispatcher.d"
+QUIET=false
+DEBUG=false
 
 # ================================
 # LOGGING FUNCTIONS
@@ -38,6 +35,15 @@ die() {
 	error "$*"
 	exit 1
 }
+
+# ================================
+# CONFIG
+# ================================
+SILENT=${SILENT:-false}
+GRUB_CONFIG="/etc/default/grub"
+GRUB_BACKUP="${GRUB_CONFIG}.backup"
+NM_CONF_DIR="/etc/NetworkManager/conf.d"
+NM_DISPATCHER_DIR="/etc/NetworkManager/dispatcher.d"
 
 # ================================
 # UTILITY FUNCTIONS

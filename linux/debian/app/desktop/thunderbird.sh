@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===================================
+# ================================
 # COLORS
-# ===================================
+# ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	RED=$'\033[0;31m'
 	GREEN=$'\033[0;32m'
@@ -17,15 +17,15 @@ else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
 fi # No Color
 
-# ===================================
+# ================================
 # GLOBAL CONFIGURATION
-# ===================================
+# ================================
 QUIET=false
 DEBUG=false
 
-# ===================================
+# ================================
 # LOGGING FUNCTIONS
-# ===================================
+# ================================
 log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
 error() { printf "${RED}✗${NC} %s\n" "$*" >&2; }
@@ -36,9 +36,9 @@ die() {
 	exit 1
 }
 
-# ===================================
+# ================================
 # DETECT LATEST VERSION
-# ===================================
+# ================================
 log "Fetching latest Thunderbird version..."
 RELEASES_URL="https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/"
 ARCH="linux-x86_64"
@@ -67,9 +67,9 @@ if [ -z "$VERSION" ]; then
 	die "No downloadable Thunderbird version found."
 fi
 
-# ===================================
+# ================================
 # CONFIG
-# ===================================
+# ================================
 FILENAME="thunderbird-${VERSION}.tar.xz"
 DOWNLOAD_URL="https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/${VERSION}/${ARCH}/${LOCALE}/${FILENAME}"
 INSTALL_DIR="/opt/thunderbird"
@@ -80,21 +80,21 @@ THUNDERBIRD_BIN="/usr/bin/thunderbird"
 
 log "Download URL: $DOWNLOAD_URL"
 
-# ===================================
+# ================================
 # DOWNLOAD
-# ===================================
+# ================================
 log "Downloading Thunderbird ${VERSION}..."
 wget -O "$TMP_TAR" "$DOWNLOAD_URL" || die "Download failed."
 
-# ===================================
+# ================================
 # EXTRACT
-# ===================================
+# ================================
 log "Extracting archive..."
 tar -xJf "$TMP_TAR" -C "$TMP_DIR"
 
-# ===================================
+# ================================
 # REPLACE EXISTING INSTALLATION
-# ===================================
+# ================================
 if [ -e "$INSTALL_DIR" ]; then
 	log "Removing existing Thunderbird at $INSTALL_DIR..."
 	sudo rm -rf "$INSTALL_DIR"
@@ -103,9 +103,9 @@ fi
 log "Installing Thunderbird to $INSTALL_DIR..."
 sudo mv "${TMP_DIR}/thunderbird" "$INSTALL_DIR"
 
-# ===================================
-# CREATE .DESKTOP FILE
-# ===================================
+# ================================
+# DESKTOP ENTRY
+# ================================
 log "Creating desktop entry..."
 sudo tee "$DESKTOP_ENTRY" >/dev/null <<EOF
 [Desktop Entry]
@@ -122,9 +122,9 @@ StartupNotify=true
 StartupWMClass=thunderbird
 EOF
 
-# ===================================
-# CREATE SYMLINK
-# ===================================
+# ================================
+# SYMLINK
+# ================================
 if [ -e "$THUNDERBIRD_BIN" ]; then
 	log "Removing existing Thunderbird binary link..."
 	sudo rm -f "$THUNDERBIRD_BIN"
@@ -133,9 +133,9 @@ fi
 log "Linking Thunderbird binary to $THUNDERBIRD_BIN..."
 sudo ln -s "${INSTALL_DIR}/thunderbird" "$THUNDERBIRD_BIN"
 
-# ===================================
+# ================================
 # CLEANUP
-# ===================================
+# ================================
 log "Cleaning up temporary files..."
 rm -rf "$TMP_DIR"
 

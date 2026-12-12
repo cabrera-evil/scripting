@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -36,7 +36,7 @@ die() {
 	exit 1
 }
 
-# ===============================
+# ================================
 # GET LATEST NVM VERSION
 # ================================
 log "Fetching latest NVM version..."
@@ -44,19 +44,19 @@ NVM_VERSION=$(curl -s https://api.github.com/repos/nvm-sh/nvm/releases/latest |
 	grep tag_name | sed -E 's/.*"v([^"]+)".*/v\1/')
 [ -z "$NVM_VERSION" ] && die "Unable to determine latest NVM version."
 
-# ===============================
+# ================================
 # INSTALL NVM
 # ================================
 log "Installing NVM ${NVM_VERSION}..."
 wget -O- "https://raw.githubusercontent.com/nvm-sh/nvm/${NVM_VERSION}/install.sh" | bash
 
-# ===============================
+# ================================
 # SOURCE NVM IN CURRENT SESSION
 # ================================
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" || die "NVM not found after installation."
 
-# ===============================
+# ================================
 # INSTALL NODE.JS LTS AND SET DEFAULT
 # ================================
 log "Installing latest Node.js LTS..."
@@ -64,7 +64,7 @@ nvm install --lts
 log "Setting latest Node.js LTS as default..."
 nvm use --lts
 
-# ===============================
+# ================================
 # DONE
 # ================================
 success "NVM ${NVM_VERSION}, Node.js LTS, and global packages installed successfully!"

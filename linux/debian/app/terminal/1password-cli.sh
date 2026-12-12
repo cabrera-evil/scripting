@@ -41,8 +41,8 @@ die() {
 # ================================
 log "Detecting latest 1Password CLI version..."
 LATEST_VERSION=$(curl -s https://app-updates.agilebits.com/product_history/CLI2 |
-  grep -oP '^\s*\K[0-9]+\.[0-9]+\.[0-9]+' |
-  head -n1)
+	grep -oP '^\s*\K[0-9]+\.[0-9]+\.[0-9]+' |
+	head -n1)
 
 [ -z "$LATEST_VERSION" ] && die "Could not extract the latest version."
 

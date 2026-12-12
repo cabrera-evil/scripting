@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -89,7 +89,7 @@ else
 	die "No '127.0.0.1 localhost' entry found in /etc/hosts. Please add one manually."
 fi
 
-# ==================================
+# ================================
 # ENABLE DOCKER SERVICES
 # ================================
 log "Enabling Docker and containerd services..."

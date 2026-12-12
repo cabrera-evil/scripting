@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -24,7 +24,7 @@ QUIET=false
 DEBUG=false
 
 # ================================
-# LOGGING
+# LOGGING FUNCTIONS
 # ================================
 log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
@@ -37,7 +37,7 @@ die() {
 }
 
 # ================================
-# INSTALL PREREQUISITES
+# PREREQUISITES
 # ================================
 log "Updating package list and installing prerequisites..."
 sudo apt update

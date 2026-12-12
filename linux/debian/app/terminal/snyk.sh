@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -36,12 +36,12 @@ die() {
 	exit 1
 }
 
-# ===============================
-# SCRIPT CONFIGURATION
+# ================================
+# CONFIG
 # ================================
 INSTALL_DIR="/usr/local/bin"
 
-# ===============================
+# ================================
 # DETECT ARCHITECTURE
 # ================================
 ARCH=$(uname -m)
@@ -51,7 +51,7 @@ aarch64) ARCH="linux-arm64" ;;
 *) die "Unsupported architecture: $ARCH" ;;
 esac
 
-# ===============================
+# ================================
 # DOWNLOAD AND INSTALL
 # ================================
 FILENAME="snyk-${ARCH}"

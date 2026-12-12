@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -36,7 +36,7 @@ die() {
 	exit 1
 }
 
-# ===============================
+# ================================
 # CONFIG
 # ================================
 ARCH=$(uname -m)
@@ -50,14 +50,14 @@ aarch64) ARCH="Linux_arm64" ;;
 *) die "Unsupported architecture: $ARCH" ;;
 esac
 
-# ===============================
+# ================================
 # DETECT LATEST VERSION
 # ================================
 log "Fetching latest version of Lazydocker..."
 VERSION=$(curl -s https://api.github.com/repos/jesseduffield/lazydocker/releases/latest | grep tag_name | sed -E 's/.*"v([^"]+)".*/\1/')
 [ -z "$VERSION" ] && die "Unable to determine latest version."
 
-# ===============================
+# ================================
 # DOWNLOAD
 # ================================
 TARBALL="lazydocker_${VERSION}_${ARCH}.tar.gz"
@@ -69,14 +69,14 @@ wget -O "${TMP_DIR}/${TARBALL}" "$URL"
 log "Extracting..."
 tar -xzf "${TMP_DIR}/${TARBALL}" -C "$TMP_DIR"
 
-# ===============================
+# ================================
 # INSTALL
 # ================================
 log "Installing to ${BIN_PATH}..."
 sudo mv "${TMP_DIR}/lazydocker" "$BIN_PATH"
 sudo chmod +x "$BIN_PATH"
 
-# ===============================
+# ================================
 # DONE
 # ================================
 success "Lazydocker v${VERSION} installed successfully."

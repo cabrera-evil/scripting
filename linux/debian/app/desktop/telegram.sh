@@ -88,7 +88,7 @@ log "Installing Telegram icon..."
 sudo wget -O "$ICON_PATH" "$ICON_URL"
 
 # ================================
-# CREATE .DESKTOP FILE
+# DESKTOP ENTRY
 # ================================
 log "Creating desktop entry..."
 sudo tee "$DESKTOP_ENTRY" >/dev/null <<EOF
@@ -104,7 +104,7 @@ Categories=Network;InstantMessaging;
 EOF
 
 # ================================
-# CREATE SYMLINK
+# SYMLINK
 # ================================
 if [ -e "$TELEGRAM_BIN" ]; then
 	log "Removing existing Telegram binary link..."

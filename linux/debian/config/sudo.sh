@@ -44,7 +44,7 @@ sudo usermod -aG sudo "$USER"
 
 log "Verifying sudo group membership..."
 if groups "$USER" | grep -qw "sudo"; then
-    success "User '$USER' is now in the sudo group."
+	success "User '$USER' is now in the sudo group."
 else
-    die "Failed to add user '$USER' to sudo group."
+	die "Failed to add user '$USER' to sudo group."
 fi

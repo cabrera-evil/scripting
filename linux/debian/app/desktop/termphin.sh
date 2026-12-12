@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -37,7 +37,7 @@ die() {
 }
 
 # ================================
-# SCRIPT CONFIGURATION
+# CONFIG
 # ================================
 INSTALL_DIR="/opt/termphin"
 ASSET="Termphin-linux-x86_64.tar.gz"

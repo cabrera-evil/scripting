@@ -24,7 +24,7 @@ QUIET=false
 DEBUG=false
 
 # ================================
-# LOGGING
+# LOGGING FUNCTIONS
 # ================================
 log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -36,7 +36,7 @@ die() {
 	exit 1
 }
 
-# ===============================
+# ================================
 # DETECT ARCHITECTURE
 # ================================
 ARCH=$(uname -m)
@@ -46,14 +46,14 @@ aarch64) ARCH="arm64" ;;
 *) die "Unsupported architecture: $ARCH" ;;
 esac
 
-# ===============================
+# ================================
 # DETECT LATEST VERSION
 # ================================
 log "Fetching latest Lazygit version..."
 VERSION=$(curl -s https://api.github.com/repos/jesseduffield/lazygit/releases/latest | grep -Po '"tag_name": *"v\K[^"]*')
 [ -z "$VERSION" ] && die "Unable to detect latest version."
 
-# ===============================
+# ================================
 # DOWNLOAD AND INSTALL
 # ================================
 FILENAME="lazygit_${VERSION}_Linux_${ARCH}.tar.gz"

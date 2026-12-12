@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -56,7 +56,7 @@ log "Changing hostname: ${OLD_HOSTNAME} -> ${NEW_HOSTNAME}"
 sudo hostnamectl set-hostname "$NEW_HOSTNAME"
 
 # ================================
-# UPDATE /etc/hosts
+# UPDATE /ETC/HOSTS
 # ================================
 if [[ -f /etc/hosts ]]; then
 	log "Backing up /etc/hosts..."

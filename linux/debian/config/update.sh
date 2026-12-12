@@ -43,7 +43,7 @@ log "Updating APT package lists..."
 sudo apt update -y
 
 log "Upgrading installed packages..."
-sudo apt upgrade -y --fix-missing 
+sudo apt upgrade -y --fix-missing
 
 log "Applying dist-upgrade..."
 sudo apt dist-upgrade -y --fix-missing
@@ -64,16 +64,16 @@ sudo apt --fix-broken install -y
 # FLATPAK (OPTIONAL)
 # ================================
 if command -v flatpak >/dev/null; then
-  log "Updating Flatpak packages..."
-  sudo flatpak update --assumeyes
+	log "Updating Flatpak packages..."
+	sudo flatpak update --assumeyes
 fi
 
 # ================================
 # SNAP (OPTIONAL)
 # ================================
 if command -v snap >/dev/null; then
-  log "Refreshing Snap packages..."
-  sudo snap refresh
+	log "Refreshing Snap packages..."
+	sudo snap refresh
 fi
 
 # ================================

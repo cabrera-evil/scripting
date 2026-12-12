@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -37,7 +37,7 @@ die() {
 }
 
 # ================================
-# SCRIPT CONFIG
+# CONFIG
 # ================================
 ARCH="$(dpkg --print-architecture)"
 case "$ARCH" in
@@ -69,7 +69,7 @@ log "Installing mc to ${INSTALL_PATH}..."
 sudo install -m 0755 "$TMP_BIN" "$INSTALL_PATH" || die "Failed to install mc."
 
 # ================================
-# VERIFY
+# VERIFY CHECKSUM
 # ================================
 log "Verifying mc installation..."
 "$INSTALL_PATH" --help >/dev/null || die "mc verification failed."

@@ -71,7 +71,7 @@ log "Installing Postman to $INSTALL_DIR..."
 sudo mv $EXTRACTED_DIR "$INSTALL_DIR"
 
 # ================================
-# CREATE .DESKTOP FILE
+# DESKTOP ENTRY
 # ================================
 log "Creating desktop entry..."
 sudo tee "$DESKTOP_ENTRY" >/dev/null <<EOF
@@ -87,7 +87,7 @@ Categories=Development;
 EOF
 
 # ================================
-# CREATE SYMLINK
+# SYMLINK
 # ================================
 if [ -e "$POSTMAN_BIN" ]; then
 	log "Removing existing Postman binary link..."

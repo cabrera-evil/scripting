@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -24,7 +24,7 @@ QUIET=false
 DEBUG=false
 
 # ================================
-# LOGGING
+# LOGGING FUNCTIONS
 # ================================
 log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
@@ -44,7 +44,7 @@ GPG_URL="https://apt.releases.hashicorp.com/gpg"
 KEYRING_PATH="/usr/share/keyrings/hashicorp-archive-keyring.gpg"
 
 # ================================
-# INSTALL PREREQUISITES
+# PREREQUISITES
 # ================================
 log "Updating package list and installing prerequisites..."
 sudo apt update && sudo apt install -y gnupg
@@ -71,7 +71,7 @@ log "Adding HashiCorp repository..."
 echo "deb [arch=$ARCH signed-by=$KEYRING_PATH] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
 
 # ================================
-# UPDATE PACKAGE LIST
+# UPDATE PACKAGES
 # ================================
 log "Updating package list with HashiCorp repository..."
 sudo apt update

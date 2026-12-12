@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -65,7 +65,7 @@ log "Downloading GitHub Actions Runner ${RUNNER_VERSION}..."
 wget -O "$TMP_TAR" "$DOWNLOAD_URL"
 
 # ================================
-# VERIFY HASH
+# VERIFY CHECKSUM
 # ================================
 log "Verifying SHA-256 checksum..."
 echo "${EXPECTED_HASH}  ${TMP_TAR}" | shasum -a 256 -c - || die "Checksum verification failed!"

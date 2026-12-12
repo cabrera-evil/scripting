@@ -1,42 +1,44 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===================================
+# ================================
 # COLORS
-# ===================================
+# ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	RED=$'\033[0;31m'
 	GREEN=$'\033[0;32m'
 	YELLOW=$'\033[0;33m'
 	BLUE=$'\033[0;34m'
 	MAGENTA=$'\033[0;35m'
+	BOLD=$'\033[1m'
+	DIM=$'\033[2m'
 	NC=$'\033[0m'
 else
-	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' NC=''
-fi
+	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
+fi # No Color
 
-# ===================================
+# ================================
 # GLOBAL CONFIGURATION
-# ===================================
+# ================================
 QUIET=false
 DEBUG=false
 
-# ===================================
+# ================================
 # LOGGING FUNCTIONS
-# ===================================
-log() { if [[ "$QUIET" != true ]]; then printf '%s▶%s %s\n' "$BLUE" "$NC" "$*"; fi; }
-warn() { printf '%s⚠%s %s\n' "$YELLOW" "$NC" "$*" >&2; }
-error() { printf '%s✗%s %s\n' "$RED" "$NC" "$*" >&2; }
-success() { if [[ "$QUIET" != true ]]; then printf '%s✓%s %s\n' "$GREEN" "$NC" "$*"; fi; }
-debug() { if [[ "$DEBUG" == true ]]; then printf '%s⚈%s DEBUG: %s\n' "$MAGENTA" "$NC" "$*" >&2; fi; }
+# ================================
+log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
+warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
+error() { printf "${RED}✗${NC} %s\n" "$*" >&2; }
+success() { [[ "$QUIET" != true ]] && printf "${GREEN}✓${NC} %s\n" "$*" || true; }
+debug() { [[ "$DEBUG" == true ]] && printf "${MAGENTA}⚈${NC} DEBUG: %s\n" "$*" >&2 || true; }
 die() {
 	error "$*"
 	exit 1
 }
 
-# ===================================
+# ================================
 # CONFIGURATION AND PREREQUISITES
-# ===================================
+# ================================
 for tool in uname wget grep sort tar xz sha256sum mktemp install ln sudo mv readlink rm; do
 	command -v "$tool" >/dev/null 2>&1 || die "Required tool '$tool' is not installed."
 done
@@ -49,9 +51,9 @@ TMP_DIR="$(mktemp -d)"
 cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 
-# ===================================
+# ================================
 # RELEASE DISCOVERY
-# ===================================
+# ================================
 log "Discovering the latest stable Blender release..."
 wget --no-config --no-background -O "$TMP_DIR/index.html" "$INDEX_URL" </dev/null || die "Could not fetch Blender release index."
 
@@ -88,9 +90,9 @@ mkdir -p "$CACHE_DIR"
 ARCHIVE_PATH="${CACHE_DIR}/${ASSET}"
 CHECKSUM_PATH="${TMP_DIR}/blender-${VERSION}.sha256"
 
-# ===================================
+# ================================
 # DOWNLOAD AND CHECKSUM VERIFICATION
-# ===================================
+# ================================
 log "Downloading the official SHA-256 file for Blender ${VERSION}..."
 wget --no-config --no-background -O "$CHECKSUM_PATH" "$CHECKSUM_URL" </dev/null || die "Could not download Blender SHA-256 file."
 
@@ -111,9 +113,9 @@ if [[ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]]; then
 	die "Blender archive SHA-256 verification failed; removed cached archive."
 fi
 
-# ===================================
+# ================================
 # ARCHIVE VALIDATION AND EXTRACTION
-# ===================================
+# ================================
 log "Validating Blender distribution archive..."
 tar -tJf "$ARCHIVE_PATH" > "$TMP_DIR/archive.list" || die "Blender archive is malformed."
 FOUND_BINARY=false
@@ -127,9 +129,9 @@ done < "$TMP_DIR/archive.list"
 tar -xJf "$ARCHIVE_PATH" -C "$TMP_DIR" || die "Could not extract Blender archive."
 [[ -x "$TMP_DIR/$ARCHIVE_ROOT/blender" ]] || die "Extracted Blender executable is missing or not executable."
 
-# ===================================
+# ================================
 # INSTALLATION
-# ===================================
+# ================================
 INSTALL_DIR="/opt/blender-${VERSION}"
 LINK_PATH="/usr/local/bin/blender"
 if [[ "$(readlink -f "$LINK_PATH" 2>/dev/null || true)" == "${INSTALL_DIR}/blender" ]]; then
@@ -164,9 +166,9 @@ if ! sudo mv -Tf "$LINK_TMP" "$LINK_PATH"; then
 	die "Could not atomically update Blender command symlink."
 fi
 
-# ===================================
+# ================================
 # DESKTOP ENTRY
-# ===================================
+# ================================
 log "Creating desktop entry..."
 sudo install -D -o root -g root -m 0644 "${INSTALL_DIR}/blender.svg" /usr/local/share/icons/hicolor/scalable/apps/blender.svg || die "Could not install Blender icon."
 sudo install -D -o root -g root -m 0644 "${INSTALL_DIR}/blender.desktop" /usr/share/applications/blender.desktop || die "Could not install Blender desktop entry."

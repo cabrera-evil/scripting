@@ -41,7 +41,7 @@ die() {
 # ================================
 log "Detecting latest touchegg version..."
 LATEST_VERSION=$(curl -s https://api.github.com/repos/JoseExposito/touchegg/releases/latest |
-    grep -Po '"tag_name":\s*"\K[0-9.]+' || true)
+	grep -Po '"tag_name":\s*"\K[0-9.]+' || true)
 
 [ -z "$LATEST_VERSION" ] && die "Could not determine the latest version."
 

@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -37,7 +37,7 @@ die() {
 }
 
 # ================================
-# SCRIPT CONFIGURATION
+# CONFIG
 # ================================
 PGDG_SCRIPT="/usr/share/postgresql-common/pgdg/apt.postgresql.org.sh"
 PG_REPO_SOURCES="/etc/apt/sources.list.d/pgdg.sources"

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
-# ===============================
+# ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	RED=$'\033[0;31m'
 	GREEN=$'\033[0;32m'
@@ -15,17 +15,17 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
-# ===============================
+# ================================
 # GLOBAL CONFIGURATION
-# ===============================
+# ================================
 QUIET=false
 DEBUG=false
 
-# ===============================
-# LOGGING
-# ===============================
+# ================================
+# LOGGING FUNCTIONS
+# ================================
 log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
 error() { printf "${RED}✗${NC} %s\n" "$*" >&2; }
@@ -36,16 +36,16 @@ die() {
 	exit 1
 }
 
-# ===============================
+# ================================
 # CHECKS
-# ===============================
+# ================================
 if ! command -v dpkg >/dev/null; then
 	die "This installer currently supports Debian/Ubuntu (requires 'dpkg')."
 fi
 
-# ===============================
+# ================================
 # CONFIG
-# ===============================
+# ================================
 ARCH_RAW="$(uname -m)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
@@ -59,9 +59,9 @@ aarch64 | arm64) ARCH_DEB="aarch64" ;;
 	;;
 esac
 
-# ===============================
+# ================================
 # DETECT LATEST VERSION
-# ===============================
+# ================================
 log "Fetching latest RustDesk version..."
 VERSION="$(curl -s https://api.github.com/repos/rustdesk/rustdesk/releases/latest | grep -m1 '"tag_name"' | sed -E 's/.*"([^"]+)".*/\1/')"
 if [ -z "${VERSION:-}" ]; then
@@ -70,9 +70,9 @@ if [ -z "${VERSION:-}" ]; then
 fi
 
 # NOTE: RustDesk tags are like "1.4.1" (no leading 'v')
-# ===============================
+# ================================
 # DOWNLOAD
-# ===============================
+# ================================
 DEB="rustdesk-${VERSION}-${ARCH_DEB}.deb"
 URL="https://github.com/rustdesk/rustdesk/releases/download/${VERSION}/${DEB}"
 
@@ -81,9 +81,9 @@ wget --tries=3 -O "${TMP_DIR}/${DEB}" "$URL" || {
 	die "Download failed from: $URL"
 }
 
-# ===============================
+# ================================
 # INSTALL
-# ===============================
+# ================================
 log "Installing ${DEB}..."
 sudo apt update -y >/dev/null 2>&1 || true
 sudo apt install -y "${TMP_DIR}/${DEB}"

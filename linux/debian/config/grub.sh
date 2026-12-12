@@ -37,7 +37,7 @@ die() {
 }
 
 # ================================
-# USER INPUT FUNCTION
+# UTILITY FUNCTIONS
 # ================================
 prompt_yes_no() {
 	local prompt="$1"

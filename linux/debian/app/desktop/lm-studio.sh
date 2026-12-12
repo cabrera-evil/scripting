@@ -37,7 +37,7 @@ die() {
 }
 
 # ================================
-# SCRIPT CONFIGURATION
+# CONFIG
 # ================================
 VERSION="0.4.20-1"
 DOWNLOAD_URL="https://installers.lmstudio.ai/linux/x64/${VERSION}/LM-Studio-${VERSION}-x64.AppImage"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ===============================
+# ================================
 # COLORS
 # ================================
 if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
@@ -15,7 +15,7 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	NC=$'\033[0m'
 else
 	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
-fi
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
@@ -36,20 +36,20 @@ die() {
 	exit 1
 }
 
-# ===============================
+# ================================
 # INSTALL SNAPD
 # ================================
 log "Installing snapd..."
 sudo apt update -y
 sudo apt install snapd -y
 
-# ===============================
+# ================================
 # INSTALL MICROK8S
 # ================================
 log "Installing microk8s via snap..."
 sudo snap install microk8s --classic
 
-# ===============================
+# ================================
 # ADD USER TO MICROK8S GROUP
 # ================================
 log "Adding current user to microk8s group..."

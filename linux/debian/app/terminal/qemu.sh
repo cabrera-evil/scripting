@@ -10,42 +10,36 @@ if [[ -t 1 ]] && [[ "${TERM:-}" != "dumb" ]]; then
 	YELLOW=$'\033[0;33m'
 	BLUE=$'\033[0;34m'
 	MAGENTA=$'\033[0;35m'
+	BOLD=$'\033[1m'
+	DIM=$'\033[2m'
 	NC=$'\033[0m'
 else
-	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' NC=''
-fi
+	RED='' GREEN='' YELLOW='' BLUE='' MAGENTA='' BOLD='' DIM='' NC=''
+fi # No Color
 
 # ================================
 # GLOBAL CONFIGURATION
 # ================================
 QUIET=false
 DEBUG=false
-TARGET_USER="${SUDO_USER:-${USER}}"
 
 # ================================
 # LOGGING FUNCTIONS
 # ================================
-log() {
-	if [[ "$QUIET" != true ]]; then
-		printf "${BLUE}▶${NC} %s\n" "$*"
-	fi
-}
+log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
 error() { printf "${RED}✗${NC} %s\n" "$*" >&2; }
-success() {
-	if [[ "$QUIET" != true ]]; then
-		printf "${GREEN}✓${NC} %s\n" "$*"
-	fi
-}
-debug() {
-	if [[ "$DEBUG" == true ]]; then
-		printf "${MAGENTA}⚈${NC} DEBUG: %s\n" "$*" >&2
-	fi
-}
+success() { [[ "$QUIET" != true ]] && printf "${GREEN}✓${NC} %s\n" "$*" || true; }
+debug() { [[ "$DEBUG" == true ]] && printf "${MAGENTA}⚈${NC} DEBUG: %s\n" "$*" >&2 || true; }
 die() {
 	error "$*"
 	exit 1
 }
+
+# ================================
+# CONFIG
+# ================================
+TARGET_USER="${SUDO_USER:-${USER}}"
 
 # ================================
 # PRE-FLIGHT CHECKS

@@ -22,10 +22,9 @@ fi # No Color
 # ================================
 QUIET=false
 DEBUG=false
-FLAVOR="proprietary" # or "open"
 
 # ================================
-# LOGGING
+# LOGGING FUNCTIONS
 # ================================
 log() { [[ "$QUIET" != true ]] && printf "${BLUE}▶${NC} %s\n" "$*" || true; }
 warn() { printf "${YELLOW}⚠${NC} %s\n" "$*" >&2; }
@@ -36,6 +35,11 @@ die() {
 	error "$*"
 	exit 1
 }
+
+# ================================
+# CONFIG
+# ================================
+FLAVOR="proprietary" # or "open"
 
 # ================================
 # ARGUMENT PARSING
@@ -67,7 +71,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # ================================
-# USER INPUT FUNCTION
+# UTILITY FUNCTIONS
 # ================================
 prompt_yes_no() {
 	local prompt="$1"
