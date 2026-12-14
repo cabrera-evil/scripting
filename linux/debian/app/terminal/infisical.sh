@@ -41,7 +41,8 @@ die() {
 # ================================
 if command -v infisical >/dev/null 2>&1; then
 	success "infisical is already installed at $(command -v infisical)."
-	exit 0
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 SETUP_SCRIPT="$(mktemp)"

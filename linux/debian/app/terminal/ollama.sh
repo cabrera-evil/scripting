@@ -41,7 +41,8 @@ die() {
 # ================================
 if command -v ollama >/dev/null 2>&1; then
 	success "Ollama is already installed at $(command -v ollama)."
-	exit 0
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 INSTALLER_SCRIPT="$(mktemp)"
@@ -57,6 +58,7 @@ success "Ollama installation complete!"
 sudo systemctl daemon-reload
 
 if ! systemctl cat ollama.service >/dev/null 2>&1; then
+	OLLAMA_BIN="$(command -v ollama)"
 	warn "ollama.service was not found. Creating a systemd service for the existing Ollama binary."
 
 	if ! id -u ollama >/dev/null 2>&1; then

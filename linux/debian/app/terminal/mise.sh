@@ -41,7 +41,8 @@ die() {
 # ================================
 if command -v mise >/dev/null 2>&1; then
 	success "mise is already installed at $(command -v mise)."
-	exit 0
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 INSTALLER_SCRIPT="$(mktemp)"

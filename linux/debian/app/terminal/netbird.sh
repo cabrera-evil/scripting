@@ -41,6 +41,15 @@ die() {
 # ================================
 if command -v netbird >/dev/null 2>&1; then
 	success "NetBird is already installed at $(command -v netbird)."
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
+
+	# The vendor installer refuses to run over an existing install, so upgrade through apt.
+	PACKAGES=(netbird)
+	dpkg -s netbird-ui >/dev/null 2>&1 && PACKAGES+=(netbird-ui)
+	sudo apt-get update || die "Failed to update apt package lists."
+	sudo apt-get install -y --only-upgrade "${PACKAGES[@]}" || die "Failed to update NetBird."
+	success "NetBird update complete!"
 	exit 0
 fi
 

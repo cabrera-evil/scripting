@@ -41,9 +41,10 @@ die() {
 # ================================
 INSTALLER_URL="https://herdr.dev/install.sh"
 
-if command -v herd >/dev/null 2>&1; then
-	success "Laravel Herd is already installed at $(command -v herd)."
-	exit 0
+if command -v herdr >/dev/null 2>&1; then
+	success "Herdr is already installed at $(command -v herdr)."
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 command -v curl >/dev/null 2>&1 || die "curl is required to install Laravel Herd."

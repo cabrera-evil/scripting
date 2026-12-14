@@ -41,7 +41,8 @@ die() {
 # ================================
 if dpkg -s localsend >/dev/null 2>&1; then
 	success "LocalSend is already installed."
-	exit 0
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 # ================================

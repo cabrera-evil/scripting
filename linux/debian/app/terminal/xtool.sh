@@ -44,7 +44,8 @@ INSTALL_PATH="/usr/local/bin/xtool"
 
 if command -v xtool >/dev/null 2>&1; then
 	success "xtool is already installed at $(command -v xtool)."
-	exit 0
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 TMP_FILE="$(mktemp)"

@@ -43,7 +43,8 @@ INSTALLER_URL="https://firebase.tools"
 
 if command -v firebase >/dev/null 2>&1; then
 	success "Firebase CLI is already installed at $(command -v firebase)."
-	exit 0
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 command -v curl >/dev/null 2>&1 || die "curl is required to install Firebase CLI."
@@ -61,7 +62,7 @@ curl -fsSL "$INSTALLER_URL" -o "$INSTALLER_SCRIPT" || die "Failed to download Fi
 # INSTALL
 # ================================
 log "Installing Firebase CLI..."
-bash "$INSTALLER_SCRIPT" || die "Failed to install Firebase CLI."
+upgrade=true bash "$INSTALLER_SCRIPT" || die "Failed to install Firebase CLI."
 
 # ================================
 # DONE

@@ -47,7 +47,8 @@ ASSET="Termphin-linux-x86_64.tar.gz"
 # ================================
 if [[ -x "$INSTALL_DIR/termphin" ]]; then
 	success "Termphin is already installed at $INSTALL_DIR."
-	exit 0
+	read -rp "Reinstall to update? (y/N): " REINSTALL || REINSTALL=""
+	[[ "$REINSTALL" =~ ^[Yy]$ ]] || exit 0
 fi
 
 # ================================
